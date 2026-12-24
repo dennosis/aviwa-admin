@@ -37,8 +37,15 @@ WORKDIR ${WORKDIR_PATH}
 # ===============================
 FROM base as development
 ENV ENVIRONMENT="development"
+ENV SHELL="/bin/bash"
+ENV USE_BUILTIN_RIPGREP="0"
 
-RUN apk add --no-cache git
+RUN apk add --no-cache \
+  git \
+  bash \
+  libgcc \
+  libstdc++ \
+  ripgrep
 
 USER ${USER_NAME}
 
