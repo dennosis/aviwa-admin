@@ -1,9 +1,11 @@
 from typing import Generic, Optional, Type
 from services.base_read_service import BaseReadService
 from repositories.base_crud_repository import BaseCrudRepository
-from auth.core.soe.models.soe_user import SoeUser
 from core.types import ModelT, CreateSchemaT, UpdateSchemaT
 from core.exceptions import NotFoundError
+
+# TODO: substituir o valor fixo pelo código do usuário autenticado
+DEFAULT_AUDIT_USER = "system"
 
 
 class BaseCrudService(
@@ -14,18 +16,19 @@ class BaseCrudService(
 
     def __init__(
         self,
-        user: SoeUser,
         repo: Type[BaseCrudRepository[ModelT, CreateSchemaT, UpdateSchemaT]],
     ):
-        super().__init__(user, repo)
+        super().__init__(repo)
 
     def create(self, data: CreateSchemaT) -> ModelT:
-        data.created_by = str(self.user.user_code)
-        data.updated_by = str(self.user.user_code)
+        # TODO: alterar para o usuário autenticado
+        data.created_by = DEFAULT_AUDIT_USER
+        data.updated_by = DEFAULT_AUDIT_USER
         return self.repo.create(data)
 
     def update(self, item_id: int, data: UpdateSchemaT) -> Optional[ModelT]:
-        data.updated_by = str(self.user.user_code)
+        # TODO: alterar para o usuário autenticado
+        data.updated_by = DEFAULT_AUDIT_USER
         item = self.repo.update(item_id, data)
         if item is None:
             raise NotFoundError(f"Registro não encontrado: {item_id}.")

@@ -10,7 +10,9 @@ from schemas.art_generation_pictorial_schema import (
 )
 from dependencies.controllers import get_art_generation_pictorial_controller
 
-router = APIRouter(prefix="/art-generation-pictorial")
+router = APIRouter(
+    prefix="/art-generation-pictorial", tags=["Art Generation Pictorial"]
+)
 
 
 @router.get("", response_model=List[ArtGenerationPictorialResponse])

@@ -8,7 +8,7 @@ from schemas.artist_image_schema import (
 )
 from dependencies.controllers import get_artist_image_controller
 
-router = APIRouter(prefix="/artist-image")
+router = APIRouter(prefix="/artist-image", tags=["Artist Image"])
 
 
 @router.get("", response_model=List[ArtistImageResponse])

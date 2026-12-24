@@ -10,7 +10,9 @@ from schemas.art_generation_sculptural_schema import (
 )
 from dependencies.controllers import get_art_generation_sculptural_controller
 
-router = APIRouter(prefix="/art-generation-sculptural")
+router = APIRouter(
+    prefix="/art-generation-sculptural", tags=["Art Generation Sculptural"]
+)
 
 
 @router.get("", response_model=List[ArtGenerationSculpturalResponse])

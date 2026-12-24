@@ -8,7 +8,7 @@ from schemas.artist_tag_schema import (
 )
 from dependencies.controllers import get_artist_tag_controller
 
-router = APIRouter(prefix="/artist-tag")
+router = APIRouter(prefix="/artist-tag", tags=["Artist Tag"])
 
 
 @router.get("", response_model=List[ArtistTagResponse])

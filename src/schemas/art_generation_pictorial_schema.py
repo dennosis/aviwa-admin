@@ -11,9 +11,9 @@ class ArtGenerationPictorialBase(BaseModel):
     width: float
     height: float
     depth: float
-    art_video_storage_id: int
+    art_image_storage_id: int
     frame_texture_storage_id: int
-    frame_profile_path = Dict[str, Any]
+    frame_profile_path: Dict[str, Any]
 
 
 class ArtGenerationPictorialCreate(

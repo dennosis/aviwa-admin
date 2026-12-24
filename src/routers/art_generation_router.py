@@ -10,7 +10,7 @@ from schemas.art_generation_schema import (
 )
 from dependencies.controllers import get_art_generation_controller
 
-router = APIRouter(prefix="/art-generation")
+router = APIRouter(prefix="/art-generation", tags=["Art Generation"])
 
 
 @router.get("", response_model=List[ArtGenerationResponse])
