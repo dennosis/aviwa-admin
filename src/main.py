@@ -3,7 +3,6 @@ from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from routers import health
-from auth.core.exceptions import UnauthorizedError
 from core.error_handler import handle_exception
 from core.logging import logger
 from core.constants import LogCode
@@ -33,11 +32,6 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="Avw admin", redirect_slashes=False, lifespan=lifespan)
 app.exception_handlers.pop(RequestValidationError, None)
-
-
-@app.exception_handler(UnauthorizedError)
-async def unauthorized_exception_handler(_, exc: UnauthorizedError):
-    return handle_exception(exc)
 
 
 @app.exception_handler(Exception)

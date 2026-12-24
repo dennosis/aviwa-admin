@@ -2,7 +2,6 @@ from typing import Any
 from fastapi import status
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
-from auth.core.exceptions import UnauthorizedError
 from core.constants import ResponseMessages
 from core.exceptions import (
     ValidationError,
@@ -72,9 +71,6 @@ def handle_exception(e: Exception) -> JSONResponse:
 
     if isinstance(e, ValidationError):
         return response_content(e, status.HTTP_400_BAD_REQUEST)
-
-    if isinstance(e, UnauthorizedError):
-        return response_content(e, status.HTTP_401_UNAUTHORIZED)
 
     if isinstance(e, PermissionDeniedError):
         return response_content(e, status.HTTP_403_FORBIDDEN)
