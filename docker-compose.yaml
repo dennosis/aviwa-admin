@@ -1,0 +1,56 @@
+services:
+  app:
+    hostname: aviwa-admin-api
+    restart: unless-stopped
+    build:
+      target: development
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - DATABASE_URL=postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@${POSTGRES_HOST}:${POSTGRES_PORT}/${POSTGRES_DB}
+    image: aviwa-admin-api/python:latest
+    ports:
+      - "${PYTHON_HOST_PORT:-8000}:8000"
+    stdin_open: true
+    tty: true
+    networks:
+      - main
+      - services
+    volumes:
+      - ./:/home/application/app
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    hostname: ${POSTGRES_HOST}
+    image: postgres:14-alpine
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-postgres}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres}
+      - POSTGRES_DB=${POSTGRES_DB:-postgres}
+    networks:
+      - main
+      - services
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  db-data:
+    driver: local
+
+networks:
+  main:
+    driver: bridge
+
+  services:
+    name: services
+    external: true

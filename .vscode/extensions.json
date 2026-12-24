@@ -1,0 +1,17 @@
+{
+	"recommendations": [
+		"donjayamanne.python-environment-manager",
+		"ms-python.black-formatter",
+		"ms-python.python",
+		"ms-python.vscode-pylance",
+		"ms-toolsai.jupyter",
+		"ms-toolsai.vscode-jupyter-powertoys",
+		"redhat.vscode-yaml",
+		"gruntfuggly.todo-tree",
+		"ms-vsliveshare.vsliveshare",
+		"mechatroner.rainbow-csv",
+		"maattdd.gitless",
+		"mhutchie.git-graph",
+		"qufiwefefwoyn.inline-sql-syntax"
+	]
+}
