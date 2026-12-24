@@ -2,7 +2,7 @@
 	"dockerComposeFile": [
 		"../docker-compose.yaml"
 	],
-	"service": "app",
+	"service": "avw-admin-api",
 	"userEnvProbe": "loginInteractiveShell",
 	"remoteUser": "root",
 	"privileged": true,
