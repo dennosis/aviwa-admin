@@ -5,7 +5,6 @@ from alembic import context
 from core.config import settings
 from models import Base
 
-
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
@@ -16,8 +15,7 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 
-if config.get_main_option("sqlalchemy.url") is None:
-    config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
+config.set_main_option("sqlalchemy.url", settings.DATABASE_URL)
 
 # add your model's MetaData object here
 # for 'autogenerate' support
