@@ -45,7 +45,7 @@ RUN apk add --no-cache \
   bash \
   libgcc \
   libstdc++ \
-  ripgrep
+  ripgrep 
 
 USER ${USER_NAME}
 
